@@ -1,0 +1,11 @@
+[package]
+name = "update-submodules"
+version = "0.1.0"
+edition.workspace = true
+description = "Sync, initialize and update every git submodule of this repository"
+license = "MIT"
+publish = false
+
+[dependencies]
+tracing.workspace = true
+tracing-subscriber.workspace = true
