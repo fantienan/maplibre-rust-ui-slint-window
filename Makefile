@@ -60,15 +60,15 @@ fmt-check:
 clippy:
 	$(CARGO) clippy --workspace --all-targets -- -D warnings
 
-# 同步并初始化全部子模块，检出父仓记录的提交；可通过 ARGS 追加更新器参数。
+# 检查全部子模块的远端，仅更新有新提交的子模块，已最新的保持不变；可通过 ARGS 追加更新器参数。
 submodules:
 	$(CARGO) update-submodules $(ARGS)
 
-# 将全部子模块更新到各自远端跟踪分支的最新提交；更新后的 gitlink 需按需提交。
+# 与 submodules 行为相同，保留以兼容旧用法；更新后的 gitlink 需按需提交。
 submodules-remote:
 	$(CARGO) update-submodules --remote $(ARGS)
 
-# 仅将 maplibre-rust-ui 子模块更新到父仓记录的提交。
+# 仅检查 maplibre-rust-ui 子模块，远端有新提交时才更新，否则保持不变。
 update-maplibre:
 	$(CARGO) update-submodules vendor/maplibre-rust-ui
 

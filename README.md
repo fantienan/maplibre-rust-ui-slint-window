@@ -178,36 +178,41 @@ When cloning the repository, initialize the submodules in the same step:
 git clone --recurse-submodules https://github.com/fantienan/maplibre-rust-ui-slint-window.git
 ```
 
-For an existing clone, update them with the Rust helper:
+For an existing clone, use the Rust helper to check the remotes and update only the submodules that have new commits:
 
 ```sh
 # Through the Makefile
 make submodules
-make submodules-remote
 make update-maplibre
 make submodules ARGS="--jobs 4 vendor/maplibre-rust-ui"
 
 # Or directly through the Cargo alias
-# Sync URLs, initialize, and check out the recorded commits (all submodules, recursively)
+# Check remote tracking branches and update only submodules with new remote commits
 cargo update-submodules
 
-# Track the latest commit of each submodule's remote branch
+# `--remote` is accepted for compatibility and behaves the same as the default
 cargo update-submodules --remote
 
-# Fetch in parallel and/or update only selected submodules
+# Check and update in parallel and/or only for selected submodules
 cargo update-submodules --jobs 4
 cargo update-submodules vendor/maplibre-rust-ui
 ```
 
-The tool reads `.gitmodules` on every run, so submodules added later are picked
-up automatically. It can also be run directly:
+`make submodules-remote` remains as a compatibility alias for `make submodules`.
+The tool reads `.gitmodules` on every run, so submodules added later are discovered
+automatically. For each selected submodule it fetches its remote tracking branch
+(the configured `submodule.<name>.branch`, or the remote's default branch when
+unset), compares the latest remote commit with the checked-out commit, and updates
+only when the remote has new commits. Up-to-date submodules stay untouched;
+uninitialized submodules are initialized and updated. When nothing needs an update,
+no checkout is performed. It can also be run directly:
 
 ```sh
 cargo run -p update-submodules -- --help
 ```
 
-With `--remote`, new submodule commits are checked out but not committed; review
-and commit the updated pointers in this repository yourself.
+New submodule commits are checked out but not committed in this repository;
+review `git status` and commit the updated pointers yourself.
 
 ## Editor support
 
